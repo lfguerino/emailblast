@@ -345,6 +345,16 @@ export default function SettingsPage() {
                 </Alert>
               )}
 
+              {/* Info Message */}
+              {!testResult && (
+                <Alert className="border-blue-200 bg-blue-50">
+                  <AlertCircle className="h-4 w-4 text-blue-600" />
+                  <AlertDescription className="text-blue-800">
+                    <strong>Dica:</strong> Recomendamos testar a conexão antes de salvar para garantir que as configurações estão corretas.
+                  </AlertDescription>
+                </Alert>
+              )}
+
               {/* Action Buttons */}
               <div className="flex items-center space-x-3 pt-4 border-t border-gray-200">
                 <Button 
@@ -358,7 +368,7 @@ export default function SettingsPage() {
                 </Button>
                 <Button 
                   onClick={handleCreateConfig}
-                  disabled={createConfigMutation.isPending || !testResult?.success}
+                  disabled={createConfigMutation.isPending}
                   className="bg-primary text-white hover:bg-primary/90"
                   data-testid="button-save-config"
                 >
